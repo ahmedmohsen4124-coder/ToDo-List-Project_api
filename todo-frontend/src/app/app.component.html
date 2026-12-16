@@ -1,0 +1,191 @@
+
+<div class="login-container">
+
+  <!-- Login and Register -->
+  <div class="login-box" *ngIf="!isLoggedIn">
+
+    <h1>To Do List</h1>
+
+    <!-- Login Page -->
+    <div *ngIf="!isRegister">
+
+      <p>Welcome Back!</p>
+
+      <form (ngSubmit)="login()">
+
+        <label>Email</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          required>
+
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          required>
+
+        <button type="submit">Login</button>
+
+      </form>
+
+      <p class="register">
+        Don't have an account?
+        <a (click)="isRegister = true">Register</a>
+      </p>
+
+    </div>
+
+    <!-- Register Page -->
+    <div *ngIf="isRegister">
+
+      <p>Create New Account</p>
+
+      <form (ngSubmit)="register()">
+
+        <label>Name</label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="name"
+          placeholder="Enter your name"
+          required>
+
+        <label>Email</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          required>
+
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          required>
+
+        <button type="submit">Register</button>
+
+      </form>
+
+      <p class="register">
+        Already have an account?
+        <a (click)="isRegister = false">Login</a>
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Tasks Page -->
+  <div class="login-box tasks-box" *ngIf="isLoggedIn">
+
+    <h1>My Tasks</h1>
+
+    <button type="button" class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+
+    <hr>
+
+    <!-- Add and Edit Task -->
+    <h3>{{ editMode ? 'Edit Task' : 'Add New Task' }}</h3>
+
+    <form (ngSubmit)="editMode ? saveTask() : addTask()">
+
+      <label>Title</label>
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="title"
+        placeholder="Task title"
+        required>
+
+      <label>Description</label>
+      <input
+        type="text"
+        name="description"
+        [(ngModel)]="description"
+        placeholder="Task description">
+
+      <label>Due Date</label>
+      <input
+        type="date"
+        name="dueDate"
+        [(ngModel)]="dueDate"
+        required>
+
+      <button type="submit" class="add-btn">
+        {{ editMode ? 'Update Task' : 'Add Task' }}
+      </button>
+
+      <button
+        type="button"
+        class="cancel-btn"
+        *ngIf="editMode"
+        (click)="editMode = false; title = ''; description = ''; dueDate = ''">
+        Cancel
+      </button>
+
+    </form>
+
+    <hr>
+
+    <!-- Task List -->
+    <h3>My Task List</h3>
+
+    <div class="task-card" *ngFor="let task of tasks">
+
+      <h4>{{ task.title }}</h4>
+
+      <p>{{ task.description }}</p>
+
+      <p>Due Date: {{ task.dueDate }}</p>
+
+      <p>
+        Status:
+        <span [class.completed]="task.status === 'COMPLETED'">
+          {{ task.status }}
+        </span>
+      </p>
+
+      <button
+        *ngIf="task.status !== 'COMPLETED'"
+        type="button"
+        class="complete-btn"
+        (click)="completeTask(task)">
+        Mark as Completed
+      </button>
+
+      <div class="task-buttons">
+
+        <button
+          type="button"
+          class="edit-btn"
+          (click)="editTask(task)">
+          Edit
+        </button>
+
+        <button
+          type="button"
+          class="delete-btn"
+          (click)="deleteTask(task.id)">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+    <p *ngIf="tasks.length === 0">No Tasks Yet!</p>
+
+  </div>
+
+</div>
